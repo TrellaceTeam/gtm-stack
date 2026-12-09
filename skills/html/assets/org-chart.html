@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;Title&gt;</title>
+<style>
+:root {
+  /* Brand. Change only this block to match the company. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ink: #1b2230;
+  --muted: #5a6478;
+  --paper: #ffffff;
+  --soft: #f3f5f8;
+  --line: #d8dde6;
+  --brand: #2c5a87;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8eef5;
+  /* Role colors for a buying committee. */
+  --decider: var(--brand); --champion: #3f8f6b; --influencer: #c7832b; --user: #4f7c8a; --blocker: #b5524a; --unknown: #8b93a3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 var(--font); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+a { color: var(--brand); }
+h1, h2 { line-height: 1.2; margin: 0 0 .5em; text-wrap: balance; }
+p { margin: 0 0 1em; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--brand); margin-bottom: 20px; }
+.brand img, .brand svg { height: 26px; width: auto; }
+header { margin-bottom: 20px; max-width: 760px; }
+header h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.lead { font-size: 1.1rem; }
+.meta { color: var(--muted); font-size: .88rem; margin: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin: 0 0 24px; font-size: .86rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--r); }
+.legend .dash { background: none; border: 1.5px dashed var(--muted); }
+
+/* The tree: nested lists, drawn top down. */
+.tree-wrap { overflow-x: auto; padding: 4px 0 16px; }
+.tree { display: flex; justify-content: center; min-width: min-content; }
+.tree ul { list-style: none; margin: 0; padding: 24px 0 0; display: flex; justify-content: center; position: relative; }
+.tree > ul { padding-top: 0; }
+.tree li { position: relative; padding: 24px 6px 0; display: flex; flex-direction: column; align-items: center; }
+.tree li::before, .tree li::after { content: ""; position: absolute; top: 0; width: 50%; height: 24px; border-top: 1.5px solid var(--muted); }
+.tree li::before { right: 50%; }
+.tree li::after { left: 50%; border-left: 1.5px solid var(--muted); }
+.tree li:first-child::before, .tree li:last-child::after { border: 0; }
+.tree li:last-child::before { border-right: 1.5px solid var(--muted); border-radius: 0 6px 0 0; }
+.tree li:first-child::after { border-radius: 6px 0 0 0; }
+.tree li:only-child::before { display: none; }
+.tree li:only-child::after { border: 0; border-left: 1.5px solid var(--muted); border-radius: 0; }
+.tree ul ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 24px; border-left: 1.5px solid var(--muted); }
+.tree > ul > li { padding-top: 0; }
+.tree > ul > li::before, .tree > ul > li::after { display: none; }
+
+.node { --r: var(--line); width: 184px; background: var(--paper); border: 1px solid var(--line); border-top: 5px solid var(--r); border-radius: 8px; padding: 10px 12px; font-size: .88rem; line-height: 1.35; position: relative; }
+.node b { display: block; font-size: .95rem; }
+.node span { display: block; color: var(--muted); }
+.node em { display: inline-block; font-style: normal; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-top: 6px; padding: 1px 7px; border-radius: 99px; color: var(--paper); background: var(--r); }
+.node small { display: block; margin-top: 6px; color: var(--muted); font-size: .78rem; }
+.node.verify { border-style: dashed; border-top-style: solid; }
+.node .flag { background: none; color: var(--ink); border: 1.5px dashed var(--muted); margin-left: 4px; }
+.decider { --r: var(--decider); } .champion { --r: var(--champion); } .influencer { --r: var(--influencer); }
+.user { --r: var(--user); } .blocker { --r: var(--blocker); } .unknown { --r: var(--unknown); }
+
+.loose { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 18px; }
+.loose h2, .notes h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.loose-list { display: flex; flex-wrap: wrap; gap: 12px; }
+.notes { margin-top: 28px; max-width: 760px; font-size: .92rem; }
+.sources { padding-left: 1.4em; font-size: .88rem; color: var(--muted); }
+.sources li { overflow-wrap: anywhere; }
+
+/* On a phone, the tree becomes an indented outline. */
+@media (max-width: 640px) {
+  .tree, .tree ul, .tree li { display: block; min-width: 0; }
+  .tree ul { padding: 0 0 0 14px; margin-left: 12px; border-left: 1.5px solid var(--muted); }
+  .tree > ul { margin-left: 0; padding-left: 0; border-left: 0; }
+  .tree li { padding: 10px 0 0; }
+  .tree li::after, .tree ul ul::before { display: none; }
+  .tree li::before, .tree li:first-child::before, .tree li:last-child::before, .tree li:only-child::before {
+    display: block; right: auto; left: -14px; top: 34px; width: 12px; height: 0; border: 0; border-top: 1.5px solid var(--muted); border-radius: 0; }
+  .tree > ul > li::before, .tree > ul > li:first-child::before, .tree > ul > li:last-child::before, .tree > ul > li:only-child::before { display: none; }
+  .node { width: auto; max-width: 420px; }
+}
+@media print {
+  @page { size: landscape; margin: 12mm; }
+  body { font-size: 10pt; }
+  .wrap { max-width: none; padding: 0; }
+  .tree-wrap { overflow: visible; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .node { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Logo: put an inline <svg> or an <img src="data:..."> before the name, or keep the name alone. -->
+  <div class="brand"><span>&lt;Company&gt;</span></div>
+
+  <header>
+    <h1>&lt;Title, such as Buying committee at the account&gt;</h1>
+    <p class="lead">&lt;One sentence on who is in the chart and what the lines mean&gt;</p>
+    <p class="meta">&lt;Date&gt; · &lt;Sources, such as call notes and the company site&gt;</p>
+  </header>
+
+  <!-- For a buying committee, keep the roles used and delete the rest. For a plain org chart, delete the legend and the role classes. -->
+  <ul class="legend">
+    <li><i class="decider"></i>Decision maker</li>
+    <li><i class="champion"></i>Champion</li>
+    <li><i class="influencer"></i>Influencer</li>
+    <li><i class="user"></i>User</li>
+    <li><i class="blocker"></i>Blocker</li>
+    <li><i class="unknown"></i>Role unknown</li>
+    <li><i class="dash"></i>To verify</li>
+  </ul>
+
+  <!--
+    Each person is one <li>. Put the people who report to them in a <ul> inside it.
+    A line means a reporting line the content states. Never guess one.
+    Add verify to a node, with the Verify flag, when the content isn't sure of the person, title or line.
+  -->
+  <div class="tree-wrap">
+    <div class="tree fit">
+      <ul>
+        <li>
+          <div class="node decider"><b>&lt;Name&gt;</b><span>&lt;Title&gt;</span><em>Decision maker</em><small>&lt;One line, such as what they care about&gt;</small></div>
+          <ul>
+            <li>
+              <div class="node champion"><b>&lt;Name&gt;</b><span>&lt;Title&gt;</span><em>Champion</em></div>
+              <ul>
+                <li><div class="node user"><b>&lt;Name&gt;</b><span>&lt;Title&gt;</span><em>User</em></div></li>
+                <li><div class="node user verify"><b>&lt;Name&gt;</b><span>&lt;Title&gt;</span><em>User</em><em class="flag">Verify</em></div></li>
+              </ul>
+            </li>
+            <li><div class="node influencer"><b>&lt;Name&gt;</b><span>&lt;Title&gt;</span><em>Influencer</em></div></li>
+            <li><div class="node blocker"><b>&lt;Name&gt;</b><span>&lt;Title&gt;</span><em>Blocker</em></div></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- People with no known reporting line. Delete when everyone is placed. -->
+  <section class="loose">
+    <h2>Reporting line unknown</h2>
+    <div class="loose-list">
+      <div class="node unknown"><b>&lt;Name&gt;</b><span>&lt;Title&gt;</span><em>Role unknown</em></div>
+    </div>
+  </section>
+
+  <!-- Delete when there is nothing to add. -->
+  <section class="notes">
+    <h2>Notes and sources</h2>
+    <p>&lt;What the chart can't show, such as who influences whom outside the reporting lines&gt;</p>
+    <ol class="sources">
+      <li><a href="&lt;URL&gt;">&lt;Source title&gt;</a>, &lt;date&gt;</li>
+    </ol>
+  </section>
+
+</main>
+<script>
+// For print, shrink a wide chart to fit a landscape page.
+(function () {
+  var fit = Array.prototype.slice.call(document.querySelectorAll(".fit"));
+  window.addEventListener("beforeprint", function () {
+    fit.forEach(function (el) {
+      el.style.zoom = "";
+      var old = el.style.width;
+      el.style.width = "min-content";
+      var need = el.scrollWidth;
+      el.style.width = old;
+      if (need > 940) el.style.zoom = (940 / need).toFixed(3);
+    });
+  });
+  window.addEventListener("afterprint", function () { fit.forEach(function (el) { el.style.zoom = ""; }); });
+})();
+</script>
+</body>
+</html>

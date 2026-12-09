@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;Title&gt;</title>
+<style>
+:root {
+  /* Brand. Change only this block to match the company. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ink: #1b2230;
+  --muted: #5a6478;
+  --paper: #ffffff;
+  --soft: #f3f5f8;
+  --line: #d8dde6;
+  --brand: #2c5a87;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8eef5;
+  /* Group colors, in order. The first is the brand color. */
+  --c1: var(--brand); --c2: #3f8f6b; --c3: #c7832b; --c4: #8a5aa8; --c5: #b5524a; --c6: #4f7c8a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 var(--font); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+a { color: var(--brand); }
+h1, h2 { line-height: 1.2; margin: 0 0 .5em; text-wrap: balance; }
+p { margin: 0 0 1em; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--brand); margin-bottom: 20px; }
+.brand img, .brand svg { height: 26px; width: auto; }
+header { margin-bottom: 28px; max-width: 760px; }
+header h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.lead { font-size: 1.1rem; }
+.meta { color: var(--muted); font-size: .88rem; margin: 0; }
+
+/* The chart, drawn by the script from the plan table. */
+.chart-wrap { overflow-x: auto; margin-bottom: 36px; }
+.gantt { --label: 260px; min-width: 760px; font-size: .9rem; }
+.g-row { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; min-height: 34px; }
+.g-axis { border-bottom: 2px solid var(--ink); min-height: 0; }
+.g-scale { position: relative; height: 24px; }
+.g-scale.weeks { height: 18px; }
+.g-scale span { position: absolute; top: 0; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding-left: 6px; white-space: nowrap; overflow: hidden; }
+.g-scale.weeks span { font-weight: 400; text-transform: none; padding-left: 3px; }
+.g-body { position: relative; }
+.g-lines { position: absolute; top: 0; bottom: 0; left: var(--label); right: 0; pointer-events: none; }
+.g-lines i { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line); }
+.g-lines i.week { border-left-style: dotted; }
+.g-group { padding: 14px 0 4px; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--g); border-bottom: 1px solid var(--line); }
+.g-label { padding: 6px 14px 6px 0; line-height: 1.3; }
+.g-label small { display: block; color: var(--muted); font-size: .78rem; }
+.g-track { position: relative; height: 34px; }
+.g-bar { position: absolute; top: 9px; height: 16px; border-radius: 4px; background: var(--g); min-width: 3px; }
+.g-ms { position: absolute; top: 9px; width: 16px; height: 16px; margin-left: -8px; background: var(--g); transform: rotate(45deg); border: 2px solid var(--paper); }
+.g-error { background: #fdecec; color: #8a1f17; border-radius: 8px; padding: 12px 16px; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+caption { text-align: left; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td:nth-child(3), td:nth-child(4) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media print {
+  @page { size: landscape; margin: 12mm; }
+  body { font-size: 10pt; }
+  .wrap { max-width: none; padding: 0; }
+  .chart-wrap { overflow: visible; }
+  .gantt { min-width: 0; --label: 220px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .g-row { break-inside: avoid; }
+  .table-wrap { break-before: page; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Logo: put an inline <svg> or an <img src="data:..."> before the name, or keep the name alone. -->
+  <div class="brand"><span>&lt;Company&gt;</span></div>
+
+  <header>
+    <h1>&lt;Name of the plan, such as Launch plan&gt;</h1>
+    <p class="lead">&lt;One sentence on what the plan delivers and by when&gt;</p>
+    <p class="meta">&lt;Date&gt; · &lt;Source, such as the project plan&gt;</p>
+  </header>
+
+  <div class="chart-wrap"><div class="gantt" id="gantt" aria-hidden="true"></div></div>
+
+  <!--
+    The table is the plan. The script draws the chart above from it, so write each date once, here.
+    Keep the first four columns in this order: Task, Group, Start, End. Owner and Notes may go.
+    Dates are YYYY-MM-DD. End is the last day of the work, so a one-day task has End equal to Start.
+    Leave End empty for a milestone, a single date such as a launch.
+    Rows with the same Group sit together under its name. Leave Group empty when there are no groups.
+    The chart covers whole months from the first Start to the last End. To set the range yourself,
+    add data-from="YYYY-MM-DD" and data-to="YYYY-MM-DD" to the table.
+  -->
+  <div class="table-wrap">
+    <table class="plan" id="plan">
+      <caption>The plan</caption>
+      <thead><tr><th>Task</th><th>Group</th><th>Start</th><th>End</th><th>Owner</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>&lt;Task&gt;</td><td>&lt;Group&gt;</td><td>YYYY-MM-DD</td><td>YYYY-MM-DD</td><td>&lt;Owner&gt;</td><td>&lt;Note&gt;</td></tr>
+        <tr><td>&lt;Task&gt;</td><td>&lt;Group&gt;</td><td>YYYY-MM-DD</td><td>YYYY-MM-DD</td><td>&lt;Owner&gt;</td><td></td></tr>
+        <tr><td>&lt;Milestone&gt;</td><td>&lt;Group&gt;</td><td>YYYY-MM-DD</td><td></td><td>&lt;Owner&gt;</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+<script>
+(function () {
+  var DAY = 86400000;
+  var table = document.getElementById("plan"), chart = document.getElementById("gantt");
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function parse(text) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((text || "").trim());
+    if (!m) return null;
+    var t = Date.UTC(+m[1], +m[2] - 1, +m[3]), d = new Date(t);
+    return d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3] ? t : null;
+  }
+  function short(t) { var d = new Date(t); return MONTHS[d.getUTCMonth()] + " " + d.getUTCDate(); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fail(message) { chart.removeAttribute("aria-hidden"); chart.appendChild(el("p", "g-error", message)); }
+
+  var rows = [], groups = [], problems = [];
+  Array.prototype.forEach.call(table.tBodies[0].rows, function (tr, i) {
+    var c = tr.cells, cell = function (n) { return c[n] ? c[n].textContent.trim() : ""; };
+    var start = parse(cell(2)), endText = cell(3), end = endText ? parse(endText) : start;
+    if (start === null) problems.push("Row " + (i + 1) + ": Start must be a date in YYYY-MM-DD form.");
+    else if (end === null) problems.push("Row " + (i + 1) + ": End must be a date in YYYY-MM-DD form, or empty for a milestone.");
+    else if (end < start) problems.push("Row " + (i + 1) + ": End is before Start.");
+    var g = cell(1);
+    if (groups.indexOf(g) < 0) groups.push(g);
+    rows.push({ task: cell(0), group: g, start: start, end: end, milestone: !endText });
+  });
+  if (!rows.length) problems.push("The plan table has no rows.");
+  if (problems.length) { fail(problems.join(" ")); return; }
+
+  var first = Math.min.apply(null, rows.map(function (r) { return r.start; }));
+  var last = Math.max.apply(null, rows.map(function (r) { return r.end; }));
+  var f = new Date(first), l = new Date(last);
+  var from = parse(table.getAttribute("data-from")) || Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 1);
+  var to = parse(table.getAttribute("data-to")) || Date.UTC(l.getUTCFullYear(), l.getUTCMonth() + 1, 0);
+  if (from > first || to < last) { fail("The data-from and data-to range must hold every date in the plan."); return; }
+  var span = (to - from) / DAY + 1;
+  var pct = function (t) { return ((t - from) / DAY / span * 100).toFixed(3) + "%"; };
+
+  // Axis: months, and weeks when the plan is short
+  var axis = el("div", "g-row g-axis"), scales = el("div");
+  axis.appendChild(el("div", "g-label"));
+  axis.appendChild(scales);
+  var months = el("div", "g-scale"), lines = el("div", "g-lines");
+  var cursor = new Date(from), y = cursor.getUTCFullYear(), m = cursor.getUTCMonth();
+  while (Date.UTC(y, m, 1) <= to) {
+    var s = Math.max(Date.UTC(y, m, 1), from), e = Math.min(Date.UTC(y, m + 1, 1), to + DAY);
+    var label = el("span", null, MONTHS[m] + (m === 0 || s === from ? " " + y : ""));
+    label.style.left = pct(s); label.style.width = pct(from + (e - s));
+    months.appendChild(label);
+    if (s > from) { var line = el("i"); line.style.left = pct(s); lines.appendChild(line); }
+    m++; if (m > 11) { m = 0; y++; }
+  }
+  scales.appendChild(months);
+  if (span <= 75) {
+    var weeks = el("div", "g-scale weeks");
+    for (var t = from; t <= to; t += DAY) {
+      if (new Date(t).getUTCDay() !== 1) continue;
+      var w = el("span", null, String(new Date(t).getUTCDate()));
+      w.style.left = pct(t);
+      weeks.appendChild(w);
+      if (new Date(t).getUTCDate() !== 1) { var wl = el("i", "week"); wl.style.left = pct(t); lines.appendChild(wl); }
+    }
+    scales.appendChild(weeks);
+  }
+  chart.appendChild(axis);
+
+  // Rows, grouped in the order the groups first appear
+  var body = el("div", "g-body");
+  body.appendChild(lines);
+  groups.forEach(function (g, gi) {
+    var color = "var(--c" + (gi % 6 + 1) + ")";
+    if (g) { var head = el("div", "g-group", g); head.style.setProperty("--g", color); body.appendChild(head); }
+    rows.filter(function (r) { return r.group === g; }).forEach(function (r) {
+      var row = el("div", "g-row");
+      row.style.setProperty("--g", color);
+      var name = el("div", "g-label", r.task);
+      name.appendChild(el("small", null, r.milestone ? short(r.start) : short(r.start) + " to " + short(r.end)));
+      var track = el("div", "g-track");
+      if (r.milestone) {
+        var d = el("span", "g-ms"); d.style.left = ((r.start - from) / DAY + 0.5) / span * 100 + "%"; track.appendChild(d);
+      } else {
+        var b = el("span", "g-bar"); b.style.left = pct(r.start); b.style.width = pct(from + (r.end - r.start) + DAY); track.appendChild(b);
+      }
+      row.appendChild(name); row.appendChild(track);
+      body.appendChild(row);
+    });
+  });
+  chart.appendChild(body);
+})();
+</script>
+</body>
+</html>

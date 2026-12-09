@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;Report title&gt;</title>
+<style>
+:root {
+  /* Brand. Change only this block to match the company. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ink: #1b2230;
+  --muted: #5a6478;
+  --paper: #ffffff;
+  --soft: #f3f5f8;
+  --line: #d8dde6;
+  --brand: #2c5a87;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8eef5;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; font: 16px/1.6 var(--font); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+a { color: var(--brand); text-underline-offset: 2px; }
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; text-wrap: balance; }
+p, ul, ol { margin: 0 0 1em; }
+button { font: inherit; }
+
+.layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); min-height: 100vh; }
+.rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 20px; background: var(--soft); border-right: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--brand); margin-bottom: 14px; }
+.brand img, .brand svg { height: 26px; width: auto; }
+.rail-title { font-weight: 600; font-size: .95rem; margin-bottom: 16px; }
+.rail input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .9rem; background: var(--paper); color: var(--ink); }
+.rail-buttons { display: flex; gap: 6px; margin: 8px 0 4px; }
+.rail-buttons button { flex: 1; padding: 6px 8px; font-size: .82rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.rail-buttons button:hover { border-color: var(--brand); }
+#find-status { font-size: .8rem; color: var(--muted); min-height: 1.3em; margin: 0 0 8px; }
+#toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+#toc li a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: .9rem; line-height: 1.35; }
+#toc li a:hover { background: var(--paper); }
+#toc li a.on { background: var(--brand); color: var(--brand-ink); }
+
+main { padding: 48px clamp(20px, 5vw, 64px) 80px; max-width: 900px; }
+header { margin-bottom: 32px; }
+.kicker { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); font-weight: 700; margin-bottom: 8px; }
+header h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.01em; }
+.lead { font-size: 1.15rem; max-width: 64ch; }
+.meta { color: var(--muted); font-size: .88rem; margin: 0; }
+
+.summary { background: var(--brand-soft); border-radius: 12px; padding: 24px 26px 10px; margin-bottom: 36px; }
+.summary h2 { font-size: 1.1rem; color: var(--brand); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.stat { background: var(--paper); border-radius: 10px; padding: 14px 16px; }
+.stat b { display: block; font-size: 1.6rem; line-height: 1.1; color: var(--brand); }
+.stat span { display: block; font-size: .85rem; color: var(--muted); margin-top: 4px; }
+
+main { counter-reset: part; }
+.part { border-top: 1px solid var(--line); counter-increment: part; }
+.part summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; position: relative; }
+.part summary::-webkit-details-marker { display: none; }
+.part summary::after { content: ""; position: absolute; right: 8px; top: 30px; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; }
+.part details[open] > summary::after { transform: rotate(45deg); }
+.part summary h2 { font-size: 1.3rem; margin: 0; display: inline; }
+.part summary h2::before { content: counter(part) ". "; color: var(--brand); }
+.part summary .teaser { display: block; color: var(--muted); margin-top: 6px; font-size: .95rem; }
+.part summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 4px; }
+.part .body { padding: 0 0 28px; }
+.part h3 { font-size: 1.05rem; margin-top: 1.4em; }
+
+a.cite { font-size: .72em; vertical-align: super; line-height: 0; text-decoration: none; padding: 0 1px; }
+a.cite::before { content: "["; } a.cite::after { content: "]"; }
+blockquote { margin: 0 0 1em; padding: 4px 0 4px 18px; border-left: 3px solid var(--brand); }
+blockquote cite { display: block; font-size: .85rem; font-style: normal; color: var(--muted); margin-top: 6px; }
+.note { background: var(--soft); border-radius: 10px; padding: 14px 18px; font-size: .92rem; }
+.table-wrap { overflow-x: auto; margin: 0 0 1em; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 2px solid var(--ink); }
+table.sort th { cursor: pointer; user-select: none; }
+table.sort th[aria-sort="ascending"]::after { content: " \2191"; }
+table.sort th[aria-sort="descending"]::after { content: " \2193"; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+#sources { border-top: 1px solid var(--line); padding-top: 24px; }
+#sources h2 { font-size: 1.1rem; }
+.sources { padding-left: 1.6em; font-size: .92rem; }
+.sources li { margin-bottom: 6px; overflow-wrap: anywhere; scroll-margin-top: 40px; }
+.sources li:target { background: var(--brand-soft); outline: 6px solid var(--brand-soft); border-radius: 2px; }
+footer { margin-top: 40px; font-size: .85rem; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  #toc ol { display: flex; flex-wrap: wrap; gap: 4px; }
+  #toc li a { padding: 4px 10px; background: var(--paper); }
+}
+@media print {
+  @page { margin: 14mm; }
+  body { font-size: 10.5pt; }
+  .layout { display: block; }
+  .rail, .part summary::after { display: none; }
+  main { max-width: none; padding: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .part { break-inside: auto; }
+  .part summary { padding-right: 0; }
+  h2, h3 { break-after: avoid; }
+  .stat, blockquote, tr, .sources li { break-inside: avoid; }
+  .sources a::after { content: " (" attr(href) ")"; color: var(--muted); }
+}
+@media (prefers-reduced-motion: reduce) { .part summary::after { transition: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="rail">
+  <!-- Logo: put an inline <svg> or an <img src="data:..."> before the name, or keep the name alone. -->
+  <div class="brand"><span>&lt;Company&gt;</span></div>
+  <div class="rail-title">&lt;Report title&gt;</div>
+  <input id="find" type="search" placeholder="Search this report" aria-label="Search this report">
+  <div class="rail-buttons"><button type="button" id="open-all">Open all</button><button type="button" id="close-all">Close all</button></div>
+  <p id="find-status" aria-live="polite"></p>
+  <!-- The script builds the contents from each section's data-nav label, or its heading. -->
+  <nav id="toc" aria-label="Contents"></nav>
+</aside>
+
+<main>
+  <header>
+    <div class="kicker">&lt;Kind of report, such as Account research&gt;</div>
+    <h1>&lt;Report title&gt;</h1>
+    <p class="lead">&lt;One sentence on what the report covers&gt;</p>
+    <p class="meta">&lt;Date&gt; · &lt;Prepared by or for&gt; · &lt;Scope, such as what was and wasn't searched&gt;</p>
+  </header>
+
+  <!-- The answer first. It stays open. Cite a number or finding only with the source the report uses for it. -->
+  <section id="summary" class="summary" data-nav="Summary">
+    <h2>Summary</h2>
+    <div class="stats">
+      <div class="stat"><b>&lt;Value&gt;</b><span>&lt;What it counts&gt;<a class="cite" href="#src-1">1</a></span></div>
+      <div class="stat"><b>&lt;Value&gt;</b><span>&lt;What it counts&gt;<a class="cite" href="#src-2">2</a></span></div>
+      <div class="stat"><b>&lt;Value&gt;</b><span>&lt;What it counts&gt;</span></div>
+    </div>
+    <ul>
+      <li>&lt;Key finding&gt;<a class="cite" href="#src-1">1</a></li>
+      <li>&lt;Key finding&gt;<a class="cite" href="#src-2">2</a></li>
+    </ul>
+  </section>
+
+  <!-- One section per report section, in the report's order. Copy this block for each. The script numbers them. -->
+  <section id="part-1" class="part" data-nav="&lt;Short label&gt;">
+    <details>
+      <summary><h2>&lt;Section heading, ideally the finding itself&gt;</h2><span class="teaser">&lt;One line on what the section shows&gt;</span></summary>
+      <div class="body">
+        <p>&lt;Paragraph with a citation&gt;<a class="cite" href="#src-1">1</a></p>
+        <blockquote>&lt;Quote, word for word&gt;<cite>&lt;Who said it, and where&gt;</cite></blockquote>
+        <!-- Add class="sort" to a table to let readers sort it by a column. -->
+        <div class="table-wrap">
+          <table class="sort">
+            <thead><tr><th>&lt;Column&gt;</th><th>&lt;Column&gt;</th><th class="num">&lt;Number column&gt;</th></tr></thead>
+            <tbody>
+              <tr><td>&lt;Cell&gt;</td><td>&lt;Cell&gt;</td><td class="num">&lt;Number&gt;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">&lt;A limit or caveat the reader should see&gt;</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="part-2" class="part" data-nav="&lt;Short label&gt;">
+    <details>
+      <summary><h2>&lt;Section heading&gt;</h2><span class="teaser">&lt;One line on what the section shows&gt;</span></summary>
+      <div class="body">
+        <p>&lt;Paragraph&gt;<a class="cite" href="#src-2">2</a></p>
+      </div>
+    </details>
+  </section>
+
+  <!-- Every source, with the report's own numbers when it has a numbered list. Citations link to these ids. -->
+  <section id="sources" data-nav="Sources">
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li id="src-1"><a href="&lt;URL&gt;">&lt;Source title&gt;</a>, &lt;publisher or author&gt;, &lt;date&gt;</li>
+      <li id="src-2"><a href="&lt;URL&gt;">&lt;Source title&gt;</a>, &lt;publisher or author&gt;, &lt;date&gt;</li>
+    </ol>
+  </section>
+
+  <footer>&lt;Date&gt; · &lt;Company&gt;</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var sections = all("main > section[id]");
+  var parts = all("main > section.part");
+
+  // Contents
+  var list = document.createElement("ol");
+  var links = sections.map(function (s) {
+    var h = s.querySelector("h2");
+    var a = document.createElement("a");
+    a.href = "#" + s.id;
+    a.textContent = s.getAttribute("data-nav") || (h ? h.textContent : s.id);
+    var li = document.createElement("li");
+    li.appendChild(a);
+    list.appendChild(li);
+    return a;
+  });
+  document.getElementById("toc").appendChild(list);
+
+  // Open the section a link points into
+  function reveal(id) {
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var d = el.closest("details") || el.querySelector("details");
+    if (d) d.open = true;
+  }
+  function fromHash() { reveal(decodeURIComponent(location.hash.slice(1))); }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) reveal(decodeURIComponent(a.getAttribute("href").slice(1)));
+  });
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+
+  // Open all, close all
+  document.getElementById("open-all").onclick = function () { parts.forEach(function (s) { var d = s.querySelector("details"); if (d) d.open = true; }); };
+  document.getElementById("close-all").onclick = function () { parts.forEach(function (s) { var d = s.querySelector("details"); if (d) d.open = false; }); };
+
+  // Search
+  var find = document.getElementById("find"), status = document.getElementById("find-status");
+  find.addEventListener("input", function () {
+    var q = find.value.trim().toLowerCase(), hits = 0;
+    parts.forEach(function (s) {
+      var match = !q || s.textContent.toLowerCase().indexOf(q) > -1;
+      s.hidden = !match;
+      var d = s.querySelector("details");
+      if (d && q) d.open = match;
+      if (q && match) hits++;
+    });
+    status.textContent = q ? hits + (hits === 1 ? " section matches" : " sections match") : "";
+  });
+
+  // Show each source's title when hovering its citation
+  all("a.cite").forEach(function (a) {
+    var src = document.getElementById(a.getAttribute("href").slice(1));
+    if (src) a.title = src.textContent.replace(/\s+/g, " ").trim();
+  });
+
+  // Mark the section in view
+  function mark() {
+    var current = sections[0];
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= 120) current = s; });
+    links.forEach(function (a) { a.classList.toggle("on", !!current && a.getAttribute("href") === "#" + current.id); });
+  }
+  window.addEventListener("scroll", mark, { passive: true });
+  mark();
+
+  // Sortable tables
+  all("table.sort").forEach(function (table) {
+    all("thead th", table).forEach(function (th, col) {
+      th.tabIndex = 0;
+      function sort() {
+        var dir = th.getAttribute("aria-sort") === "ascending" ? -1 : 1;
+        all("thead th", table).forEach(function (o) { o.removeAttribute("aria-sort"); });
+        th.setAttribute("aria-sort", dir === 1 ? "ascending" : "descending");
+        var body = table.tBodies[0];
+        var rows = all("tr", body);
+        var val = function (r) { var t = (r.cells[col] ? r.cells[col].textContent : "").trim(); var n = parseFloat(t.replace(/[^0-9.\-]/g, "")); return /\d/.test(t) && !isNaN(n) ? n : t.toLowerCase(); };
+        rows.sort(function (a, b) { var x = val(a), y = val(b); return (typeof x === typeof y ? (x > y) - (x < y) : String(x).localeCompare(String(y))) * dir; });
+        rows.forEach(function (r) { body.appendChild(r); });
+      }
+      th.addEventListener("click", sort);
+      th.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sort(); } });
+    });
+  });
+
+  // Print every section open, then restore
+  var was = [];
+  window.addEventListener("beforeprint", function () {
+    was = all("details").map(function (d) { var o = d.open; d.open = true; return o; });
+    parts.forEach(function (s) { s.dataset.hid = s.hidden ? "1" : ""; s.hidden = false; });
+  });
+  window.addEventListener("afterprint", function () {
+    all("details").forEach(function (d, i) { d.open = was[i]; });
+    parts.forEach(function (s) { s.hidden = s.dataset.hid === "1"; });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;Title&gt;</title>
+<style>
+:root {
+  /* Brand. Change only this block to match the company. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ink: #1b2230;
+  --muted: #5a6478;
+  --paper: #ffffff;
+  --soft: #f3f5f8;
+  --line: #d8dde6;
+  --brand: #2c5a87;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8eef5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 var(--font); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+a { color: var(--brand); text-underline-offset: 2px; }
+h1, h2 { line-height: 1.2; margin: 0 0 .5em; text-wrap: balance; }
+p, ul { margin: 0 0 1em; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--brand); margin-bottom: 20px; }
+.brand img, .brand svg { height: 26px; width: auto; }
+header { margin-bottom: 28px; max-width: 760px; }
+header h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.lead { font-size: 1.1rem; }
+.meta { color: var(--muted); font-size: .88rem; margin: 0; }
+
+/* The flow: stage headers across the top, then one row of cells per row label. */
+.flow-wrap { overflow-x: auto; padding-bottom: 8px; }
+.flow { --stages: 4; display: grid; grid-template-columns: repeat(var(--stages), minmax(170px, 1fr)); gap: 8px 6px; counter-reset: stage; }
+.flow.has-rows { grid-template-columns: 150px repeat(var(--stages), minmax(170px, 1fr)); }
+.stage { counter-increment: stage; background: var(--brand); color: var(--brand-ink); font-weight: 650; line-height: 1.25; padding: 14px 26px 14px 30px; min-height: 64px; display: flex; align-items: center; gap: 8px; scroll-margin: 16px;
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%, 16px 50%); }
+.stage::before { content: counter(stage); flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--brand-ink); color: var(--brand); font-size: .8rem; font-weight: 700; }
+.flow > .stage:first-child, .flow > .corner + .stage { padding-left: 16px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+.stage:target { box-shadow: inset 0 0 0 3px var(--ink); }
+.row-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 14px 8px 0 0; }
+.cell { background: var(--soft); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.cell:empty { background: transparent; }
+.cell > p { margin: 0; font-size: .92rem; padding: 2px 4px; }
+.step { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .92rem; }
+.step b { display: block; font-weight: 650; }
+.step span { display: block; color: var(--muted); font-size: .86rem; margin-top: 2px; }
+.who { display: inline-block; font-style: normal; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--brand); background: var(--brand-soft); border-radius: 99px; padding: 1px 8px; margin-top: 6px; }
+.step.decision { border-left: 4px solid var(--brand); }
+.outcomes { list-style: none; padding: 0; margin: 6px 0 0; font-size: .86rem; }
+.outcomes li { padding: 3px 0; border-top: 1px dashed var(--line); }
+
+.notes { margin-top: 32px; max-width: 760px; font-size: .92rem; color: var(--muted); }
+.notes h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+
+@media (max-width: 640px) {
+  .flow.has-rows { grid-template-columns: 110px repeat(var(--stages), minmax(160px, 1fr)); }
+}
+@media print {
+  @page { size: landscape; margin: 12mm; }
+  body { font-size: 10pt; }
+  .wrap { max-width: none; padding: 0; }
+  .flow-wrap { overflow: visible; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .step, .stage { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Logo: put an inline <svg> or an <img src="data:..."> before the name, or keep the name alone. -->
+  <div class="brand"><span>&lt;Company&gt;</span></div>
+
+  <header>
+    <h1>&lt;Name of the process, such as Our sales process&gt;</h1>
+    <p class="lead">&lt;One sentence on what it shows and who it's for&gt;</p>
+    <p class="meta">&lt;Date&gt; · &lt;Source, such as the sales playbook&gt;</p>
+  </header>
+
+  <!--
+    Set --stages to the number of stage headers. Write the grid in reading order:
+    the stage headers first, then each row as a row-label followed by one cell per stage.
+    Keep an empty <div class="cell"></div> where a stage has nothing for that row.
+    For one row with no label, remove has-rows, the corner and the row labels.
+  -->
+  <div class="flow-wrap">
+    <div class="flow has-rows fit" style="--stages: 4">
+      <div class="corner"></div>
+      <div class="stage" id="stage-1">&lt;Stage 1&gt;</div>
+      <div class="stage" id="stage-2">&lt;Stage 2&gt;</div>
+      <div class="stage" id="stage-3">&lt;Stage 3&gt;</div>
+      <div class="stage" id="stage-4">&lt;Stage 4&gt;</div>
+
+      <div class="row-label">&lt;Row, such as What happens&gt;</div>
+      <div class="cell">
+        <div class="step"><b>&lt;Step&gt;</b><span>&lt;Short detail&gt;</span><em class="who">&lt;Who&gt;</em></div>
+      </div>
+      <div class="cell">
+        <div class="step"><b>&lt;Step&gt;</b><span>&lt;Short detail&gt;</span></div>
+        <div class="step"><b>&lt;Step&gt;</b></div>
+      </div>
+      <div class="cell">
+        <div class="step decision"><b>&lt;Decision, such as Is there a budget?&gt;</b>
+          <ul class="outcomes">
+            <li>&lt;Yes&gt;: <a href="#stage-4">go to &lt;Stage 4&gt;</a></li>
+            <li>&lt;No&gt;: <a href="#stage-1">back to &lt;Stage 1&gt;</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="step"><b>&lt;Step&gt;</b></div>
+      </div>
+
+      <div class="row-label">&lt;Row, such as Done when&gt;</div>
+      <div class="cell"><p>&lt;Exit rule&gt;</p></div>
+      <div class="cell"><p>&lt;Exit rule&gt;</p></div>
+      <div class="cell"><p>&lt;Exit rule&gt;</p></div>
+      <div class="cell"></div>
+    </div>
+  </div>
+
+  <!-- Delete when there is nothing to add. -->
+  <section class="notes">
+    <h2>Notes</h2>
+    <p>&lt;Anything the flow can't show, such as how long each stage usually takes, if the content says&gt;</p>
+  </section>
+
+</main>
+<script>
+// For print, shrink a wide chart to fit a landscape page.
+(function () {
+  var fit = Array.prototype.slice.call(document.querySelectorAll(".fit"));
+  window.addEventListener("beforeprint", function () {
+    fit.forEach(function (el) {
+      el.style.zoom = "";
+      var old = el.style.width;
+      el.style.width = "min-content";
+      var need = el.scrollWidth;
+      el.style.width = old;
+      if (need > 940) el.style.zoom = (940 / need).toFixed(3);
+    });
+  });
+  window.addEventListener("afterprint", function () { fit.forEach(function (el) { el.style.zoom = ""; }); });
+})();
+</script>
+</body>
+</html>

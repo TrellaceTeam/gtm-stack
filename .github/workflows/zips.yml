@@ -1,0 +1,27 @@
+# Rebuilds the ZIP of each skill on every push to main, so the README's download links stay current.
+name: Skill ZIPs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zips:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Zip each skill
+        run: |
+          cd skills
+          for skill in */; do zip -r "../${skill%/}.zip" "$skill"; done
+      - name: Publish the ZIPs
+        run: |
+          gh release view skills >/dev/null 2>&1 || gh release create skills --title "Skill downloads" --notes "One ZIP per skill, rebuilt on every push."
+          gh release upload skills *.zip --clobber

@@ -1,0 +1,15 @@
+{
+  "name": "trellace",
+  "owner": {
+    "name": "Trellace",
+    "url": "https://www.trellace.com"
+  },
+  "description": "Go-to-market skills from Trellace.",
+  "plugins": [
+    {
+      "name": "gtm-stack",
+      "source": "./",
+      "description": "Go-to-market skills for founders: a GTM profile, meeting prep, call coaching, game tape reviews, cited research and HTML pages."
+    }
+  ]
+}

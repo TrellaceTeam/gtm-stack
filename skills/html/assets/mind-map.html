@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;Title&gt;</title>
+<style>
+:root {
+  /* Brand. Change only this block to match the company. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ink: #1b2230;
+  --muted: #5a6478;
+  --paper: #ffffff;
+  --soft: #f3f5f8;
+  --line: #d8dde6;
+  --brand: #2c5a87;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8eef5;
+  /* Branch colors, in order. The first is the brand color. */
+  --c1: var(--brand); --c2: #3f8f6b; --c3: #c7832b; --c4: #8a5aa8; --c5: #b5524a; --c6: #4f7c8a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 var(--font); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+h1, h2 { line-height: 1.2; margin: 0 0 .5em; text-wrap: balance; }
+p { margin: 0 0 1em; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 48px 24px 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--brand); margin-bottom: 20px; }
+.brand img, .brand svg { height: 26px; width: auto; }
+header { margin-bottom: 28px; max-width: 760px; }
+header h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+.meta { color: var(--muted); font-size: .88rem; margin: 0; }
+
+/* The map: nested lists, drawn left to right. */
+.map-wrap { overflow-x: auto; padding: 8px 0 16px; }
+.mind { display: flex; min-width: min-content; --b: var(--muted); }
+.mind ul { list-style: none; margin: 0; padding: 0 0 0 26px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.mind li { position: relative; display: flex; align-items: center; padding: 5px 0 5px 26px; }
+.mind li::before, .mind li::after { content: ""; position: absolute; left: 0; width: 26px; height: 50%; border-left: 2px solid var(--b); }
+.mind li::before { top: 0; }
+.mind li::after { top: 50%; border-top: 2px solid var(--b); }
+.mind li:first-child::before { border: 0; }
+.mind li:first-child::after { border-radius: 8px 0 0 0; }
+.mind li:last-child::after { border: 0; }
+.mind li:last-child::before { border-bottom: 2px solid var(--b); border-radius: 0 0 0 8px; }
+.mind li:only-child::before { display: none; }
+.mind li:only-child::after { border: 0; border-top: 2px solid var(--b); border-radius: 0; }
+.mind ul ul::before { content: ""; position: absolute; left: 0; top: 50%; width: 26px; border-top: 2px solid var(--b); }
+.mind > ul { padding-left: 0; }
+.mind > ul > li { padding-left: 0; }
+.mind > ul > li::before, .mind > ul > li::after { display: none; }
+.mind > ul > li > ul::before { border-color: var(--muted); }
+
+.mind > ul > li > ul > li:nth-child(6n+1) { --b: var(--c1); }
+.mind > ul > li > ul > li:nth-child(6n+2) { --b: var(--c2); }
+.mind > ul > li > ul > li:nth-child(6n+3) { --b: var(--c3); }
+.mind > ul > li > ul > li:nth-child(6n+4) { --b: var(--c4); }
+.mind > ul > li > ul > li:nth-child(6n+5) { --b: var(--c5); }
+.mind > ul > li > ul > li:nth-child(6n+6) { --b: var(--c6); }
+
+.topic { display: block; max-width: 240px; padding: 3px 2px; border-bottom: 2px solid var(--b); font-size: .92rem; line-height: 1.3; }
+.topic small { display: block; color: var(--muted); font-size: .8rem; }
+.mind > ul > li > .topic { max-width: 220px; padding: 14px 18px; border: 0; border-radius: 12px; background: var(--brand); color: var(--brand-ink); font-weight: 700; font-size: 1.1rem; }
+.mind > ul > li > ul > li > .topic { padding: 8px 12px; border: 2px solid var(--b); border-radius: 10px; background: var(--paper); font-weight: 650; }
+
+.notes { margin-top: 28px; max-width: 760px; font-size: .92rem; color: var(--muted); }
+.notes h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+
+@media print {
+  @page { size: landscape; margin: 12mm; }
+  body { font-size: 10pt; }
+  .wrap { max-width: none; padding: 0; }
+  .map-wrap { overflow: visible; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Logo: put an inline <svg> or an <img src="data:..."> before the name, or keep the name alone. -->
+  <div class="brand"><span>&lt;Company&gt;</span></div>
+
+  <header>
+    <h1>&lt;Title&gt;</h1>
+    <p class="meta">&lt;Date&gt; · &lt;Source&gt;</p>
+  </header>
+
+  <!--
+    The first <li> is the center idea. Each <li> in the <ul> under it is a branch, with its own color.
+    Put the ideas under a branch in a <ul> inside its <li>. Two or three levels read best.
+  -->
+  <div class="map-wrap">
+    <div class="mind fit">
+      <ul>
+        <li><span class="topic">&lt;Center idea&gt;</span>
+          <ul>
+            <li><span class="topic">&lt;Branch&gt;</span>
+              <ul>
+                <li><span class="topic">&lt;Idea&gt;</span></li>
+                <li><span class="topic">&lt;Idea&gt;<small>&lt;Short note&gt;</small></span></li>
+              </ul>
+            </li>
+            <li><span class="topic">&lt;Branch&gt;</span>
+              <ul>
+                <li><span class="topic">&lt;Idea&gt;</span></li>
+              </ul>
+            </li>
+            <li><span class="topic">&lt;Branch&gt;</span>
+              <ul>
+                <li><span class="topic">&lt;Idea&gt;</span></li>
+                <li><span class="topic">&lt;Idea&gt;</span></li>
+                <li><span class="topic">&lt;Idea&gt;</span></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Delete when there is nothing to add. -->
+  <section class="notes">
+    <h2>Notes</h2>
+    <p>&lt;Anything the map can't show&gt;</p>
+  </section>
+
+</main>
+<script>
+// For print, shrink a wide map to fit a landscape page.
+(function () {
+  var fit = Array.prototype.slice.call(document.querySelectorAll(".fit"));
+  window.addEventListener("beforeprint", function () {
+    fit.forEach(function (el) {
+      el.style.zoom = "";
+      var old = el.style.width;
+      el.style.width = "min-content";
+      var need = el.scrollWidth;
+      el.style.width = old;
+      if (need > 940) el.style.zoom = (940 / need).toFixed(3);
+    });
+  });
+  window.addEventListener("afterprint", function () { fit.forEach(function (el) { el.style.zoom = ""; }); });
+})();
+</script>
+</body>
+</html>

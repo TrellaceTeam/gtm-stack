@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&lt;Title&gt;</title>
+<style>
+:root {
+  /* Brand. Change only this block to match the company. */
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ink: #1b2230;
+  --muted: #5a6478;
+  --paper: #ffffff;
+  --soft: #f3f5f8;
+  --line: #d8dde6;
+  --brand: #2c5a87;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8eef5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 var(--font); color: var(--ink); background: var(--paper); -webkit-text-size-adjust: 100%; }
+a { color: var(--brand); text-underline-offset: 2px; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; text-wrap: balance; }
+p, ul, ol { margin: 0 0 1em; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 56px 24px 72px; }
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--brand); margin-bottom: 28px; }
+.brand img, .brand svg { height: 28px; width: auto; }
+header { border-bottom: 2px solid var(--brand); padding-bottom: 24px; margin-bottom: 32px; }
+header h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); letter-spacing: -.01em; }
+.lead { font-size: 1.2rem; color: var(--ink); max-width: 62ch; }
+.meta { color: var(--muted); font-size: .9rem; margin: 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0 0 36px; }
+.stat { background: var(--soft); border-radius: 10px; padding: 16px 18px; }
+.stat b { display: block; font-size: 1.8rem; line-height: 1.1; color: var(--brand); }
+.stat span { display: block; font-size: .9rem; color: var(--muted); margin-top: 4px; }
+
+section { margin: 0 0 36px; break-inside: avoid-page; }
+section h2 { font-size: 1.35rem; }
+section h3 { font-size: 1.05rem; margin-top: 1.2em; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.callout { background: var(--brand-soft); border-left: 4px solid var(--brand); border-radius: 0 10px 10px 0; padding: 18px 22px; }
+.callout h2 { font-size: 1.1rem; color: var(--brand); }
+.callout > :last-child { margin-bottom: 0; }
+blockquote { margin: 0 0 1em; padding: 4px 0 4px 18px; border-left: 3px solid var(--line); font-size: 1.1rem; }
+blockquote cite { display: block; font-size: .85rem; font-style: normal; color: var(--muted); margin-top: 6px; }
+.table-wrap { overflow-x: auto; margin: 0 0 1em; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 2px solid var(--ink); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+footer { border-top: 1px solid var(--line); padding-top: 20px; font-size: .88rem; color: var(--muted); }
+footer h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.sources { padding-left: 1.4em; }
+.sources li { margin-bottom: 4px; overflow-wrap: anywhere; }
+
+@media print {
+  @page { margin: 14mm; }
+  body { font-size: 10.5pt; }
+  .wrap { max-width: none; padding: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2, h3 { break-after: avoid; }
+  .stat, .callout, blockquote, tr { break-inside: avoid; }
+  .sources a::after { content: " (" attr(href) ")"; color: var(--muted); }
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Logo: put an inline <svg> or an <img src="data:..."> before the name, or keep the name alone. -->
+  <div class="brand"><span>&lt;Company&gt;</span></div>
+
+  <header>
+    <h1>&lt;Title that states the main point&gt;</h1>
+    <p class="lead">&lt;One or two sentences on what this page covers and why it matters&gt;</p>
+    <p class="meta">&lt;Date&gt; · &lt;Prepared by or for&gt;</p>
+  </header>
+
+  <!-- Key numbers. Only numbers that are in the content. Delete the block when there are none. -->
+  <div class="stats">
+    <div class="stat"><b>&lt;Value&gt;</b><span>&lt;What it counts&gt;</span></div>
+    <div class="stat"><b>&lt;Value&gt;</b><span>&lt;What it counts&gt;</span></div>
+    <div class="stat"><b>&lt;Value&gt;</b><span>&lt;What it counts&gt;</span></div>
+  </div>
+
+  <section>
+    <h2>&lt;Section heading&gt;</h2>
+    <p>&lt;Paragraph&gt;</p>
+    <ul>
+      <li>&lt;Point&gt;</li>
+      <li>&lt;Point&gt;</li>
+    </ul>
+  </section>
+
+  <!-- Two columns side by side. They stack on a phone. -->
+  <section class="cols">
+    <div>
+      <h2>&lt;Left heading&gt;</h2>
+      <p>&lt;Paragraph&gt;</p>
+    </div>
+    <div>
+      <h2>&lt;Right heading&gt;</h2>
+      <p>&lt;Paragraph&gt;</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>&lt;Table heading&gt;</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>&lt;Column&gt;</th><th>&lt;Column&gt;</th><th class="num">&lt;Number column&gt;</th></tr></thead>
+        <tbody>
+          <tr><td>&lt;Cell&gt;</td><td>&lt;Cell&gt;</td><td class="num">&lt;Number&gt;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <blockquote>&lt;Quote, word for word&gt;<cite>&lt;Who said it, and where&gt;</cite></blockquote>
+  </section>
+
+  <!-- The decision, ask or next step. Delete when the content has none. -->
+  <section class="callout">
+    <h2>&lt;Next step&gt;</h2>
+    <p>&lt;What happens next, who does it, and by when&gt;</p>
+  </section>
+
+  <!-- Delete the source list when the content cites nothing. -->
+  <footer>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li id="src-1"><a href="&lt;URL&gt;">&lt;Source title&gt;</a>, &lt;publisher or author&gt;, &lt;date&gt;</li>
+    </ol>
+  </footer>
+
+</main>
+</body>
+</html>

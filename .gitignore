@@ -1,0 +1,12 @@
+# What the skills write. It can hold private details.
+/meeting-prep/
+/game-tape-review/
+/call-coach/
+/research/
+/html/
+/gtm-profile.md
+
+*.zip
+__pycache__/
+.env
+.DS_Store
