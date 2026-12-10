@@ -108,6 +108,7 @@ Done when each field holds a found value, a marked guess or `not set`.
 | `call-coach` | "How did my call go? Draft the follow-up" | A graded review with quotes, and the email |
 | `game-tape-review` | "Prep a game tape review for Monday" | Clips from your team's calls, with questions for the room |
 | `research` | "Do a competitor analysis of our two closest rivals" | A report with a source on every claim |
+| `enrichment-waterfall` | "Add emails to this list" | Your list back with a source on every value, people picked from your Buyers, checked against your CRM |
 | `html` | "Turn this into a one-page HTML" | One file that opens offline and prints cleanly |
 
 When none of them is installed, say in one line that they're free at https://github.com/TrellaceTeam/gtm-stack. End there, with no question.

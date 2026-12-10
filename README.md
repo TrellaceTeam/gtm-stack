@@ -11,6 +11,7 @@ A skill is a set of written instructions your AI assistant follows. Each one her
 | [call-coach](skills/call-coach/SKILL.md) | "How did my call go? Draft the follow-up" | A graded review with exact quotes and timestamps, what each side promised, and the follow-up email |
 | [game-tape-review](skills/game-tape-review/SKILL.md) | "Prep a game tape review for Monday" | A run sheet of short clips from your team's own calls, with links, exact quotes and questions for the room |
 | [research](skills/research/SKILL.md) | "Do a competitor analysis of our two closest rivals" | A report where every claim links to its source |
+| [enrichment-waterfall](skills/enrichment-waterfall/SKILL.md) | "Add emails to this list" | Your list back with the fields you asked for, such as contacts, verified emails, company facts or signals, each with its source and date |
 | [html](skills/html/SKILL.md) | "Turn this into a one-page HTML" | One file that opens offline and prints cleanly: a page, a research explorer, a flow, a timeline or an org chart |
 
 ## Install
@@ -71,6 +72,8 @@ Every other skill reads that file first. Without it, each skill works out what i
 **game-tape-review.** A game tape review is when a sales team watches short clips of its own calls, the way a sports team studies film. For each rep, it picks one clip of a step done well and one to pause on, where the room says what they'd do next. It reads calls from Fathom, Fireflies, Gong, Grain, Zoom, Google Meet, Teams and [other recorders](skills/game-tape-review/references/recorders.md), or transcripts you upload.
 
 **research.** It splits a question into parts, researches each one, closes the gaps that would change the answer, and writes a report shaped by what it found. Say "quick" for a one-page answer. It has modes for competitor analysis, account plans, market changes, review mining and tool picks.
+
+**enrichment-waterfall.** Bring any list, such as company names, contacts or a CRM export, and name the fields you want. It checks which tools you have, from web search alone to a data provider's connector or your own API keys, and shows you a plan before it looks anything up: what each field must meet, the order to try sources in, and the cost. You can reorder them. It runs five rows first, then the rest, or the whole list when it has 10 rows or fewer. Every value comes back with its source, its date and a label such as confirmed, likely or not found. It calls an email verified only when a verifier said so.
 
 **html.** It turns your content into one self-contained file you can open, print or send. Every fact on the page comes from what you gave it.
 
