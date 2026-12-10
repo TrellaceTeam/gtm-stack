@@ -78,7 +78,7 @@ Every other skill reads that file first. Without it, each skill works out what i
 
 - **Read-only.** The skills tell your assistant to read your accounts, and never to send or change anything in them. Emails come back as drafts for you to send.
 - **Private notes.** What they write stays in your project or chat. It can hold private details, so keep it out of shared folders.
-- **Testing.** Each skill has run end to end in a coding agent. We haven't tested the Claude and ChatGPT apps yet. If something breaks, [open an issue](https://github.com/TrellaceTeam/gtm-stack/issues).
+- **Testing.** Each skill has run end to end in a coding agent. The plugin installs and runs in Claude and Claude Code. We haven't tested ChatGPT yet. If something breaks, [open an issue](https://github.com/TrellaceTeam/gtm-stack/issues).
 
 ## License
 
