@@ -1,0 +1,7 @@
+{
+  "_note": "One entry per candidate: its name, the names it goes by and every domain it owns, including review or comparison sites a vendor runs under another name. Set case_sensitive for names that are common words, such as Box or Linear.",
+  "brands": [
+    {"name": "<Candidate>", "aliases": ["<Candidate>", "<Product name>", "<candidate.com>"], "domains": ["<candidate.com>", "<review site the candidate owns>"], "case_sensitive": false},
+    {"name": "<Common-word name>", "aliases": ["<Common-word name>", "<Distinctive alias>"], "domains": ["<its-domain.com>"], "case_sensitive": true}
+  ]
+}

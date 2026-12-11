@@ -1,0 +1,35 @@
+{
+  "_note": "User agents for cloak_diff.py. Cloakers usually match on the product token (for example 'GPTBot' or 'PerplexityBot'), so the token matters more than the exact string. Vendors publish current strings and IP ranges in their crawler docs; refresh this file periodically. Spoofing a user agent cannot defeat cloaking that verifies crawler IP ranges; see the V4 cloaking section in references/vectors.md, where a clean result means not detected by user agent.",
+  "baseline": {
+    "name": "Chrome desktop",
+    "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+  },
+  "agents": [
+    {"name": "ChatGPT-User", "operator": "OpenAI", "purpose": "fetch on behalf of a ChatGPT user", "default": true,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"},
+    {"name": "OAI-SearchBot", "operator": "OpenAI", "purpose": "ChatGPT search index", "default": true,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"},
+    {"name": "GPTBot", "operator": "OpenAI", "purpose": "training crawler", "default": true,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot"},
+    {"name": "PerplexityBot", "operator": "Perplexity", "purpose": "search index", "default": true,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"},
+    {"name": "Perplexity-User", "operator": "Perplexity", "purpose": "fetch on behalf of a user", "default": true,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)"},
+    {"name": "ClaudeBot", "operator": "Anthropic", "purpose": "training crawler", "default": true,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)"},
+    {"name": "Claude-User", "operator": "Anthropic", "purpose": "fetch on behalf of a user", "default": true,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)"},
+    {"name": "Claude-SearchBot", "operator": "Anthropic", "purpose": "search index", "default": false,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-SearchBot/1.0; +Claude-SearchBot@anthropic.com)"},
+    {"name": "Googlebot", "operator": "Google", "purpose": "index behind Google AI Overviews and AI Mode", "default": true,
+     "ua": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"},
+    {"name": "bingbot", "operator": "Microsoft", "purpose": "index behind Copilot", "default": true,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/130.0.0.0 Safari/537.36"},
+    {"name": "Applebot", "operator": "Apple", "purpose": "Siri and Apple Intelligence", "default": false,
+     "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)"},
+    {"name": "meta-externalagent", "operator": "Meta", "purpose": "Meta AI", "default": false,
+     "ua": "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)"},
+    {"name": "Amazonbot", "operator": "Amazon", "purpose": "Alexa and Rufus", "default": false,
+     "ua": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot) Chrome/119.0.6045.214 Safari/537.36"}
+  ]
+}
