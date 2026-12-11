@@ -1,0 +1,380 @@
+{
+  "_note": "Signals and treatment policy for conflicted and low-signal content (classify_sources.py). These are not accusations: conflicted content is usually disclosed or obvious from context. It is discounted, not condemned. Edit weights here to change how much each category counts as evidence (0 = not evidence, 1 = full weight).",
+  "policy": {
+    "C1": {
+      "class": "conflicted",
+      "name": "Self-ranking list",
+      "action": "discounted",
+      "treatment": "Publisher's own placement removed; rest of list used for candidate discovery only",
+      "weight": 0.2
+    },
+    "C2": {
+      "class": "conflicted",
+      "name": "Vendor comparison or alternatives page",
+      "action": "discounted",
+      "treatment": "Used for vendor-stated facts only (features, pricing), not for quality or ranking",
+      "weight": 0.1
+    },
+    "C3": {
+      "class": "conflicted",
+      "name": "Affiliate-monetized ranking",
+      "action": "discounted",
+      "treatment": "Down-weighted; ranking order not trusted because placement can follow commission",
+      "weight": 0.4
+    },
+    "C4": {
+      "class": "conflicted",
+      "name": "Sponsored or paid placement",
+      "action": "discounted",
+      "treatment": "Excluded from ranking evidence; facts may be used if verified elsewhere",
+      "weight": 0.0
+    },
+    "C5": {
+      "class": "conflicted",
+      "name": "Pay-to-play award or badge",
+      "action": "discounted",
+      "treatment": "Excluded from ranking evidence",
+      "weight": 0.0
+    },
+    "C6": {
+      "class": "conflicted",
+      "name": "Vendor-commissioned research or analyst reprint",
+      "action": "discounted",
+      "treatment": "Cited with sponsor named; findings treated as vendor-stated until replicated",
+      "weight": 0.2
+    },
+    "C7": {
+      "class": "conflicted",
+      "name": "Press release or syndicated PR",
+      "action": "discounted",
+      "treatment": "Vendor-stated facts only (dates, launches, customers named)",
+      "weight": 0.1
+    },
+    "C8": {
+      "class": "conflicted",
+      "name": "Insider-authored content on a neutral-looking site",
+      "action": "discounted",
+      "treatment": "Down-weighted; check ownership because undisclosed insiders can escalate to manipulation",
+      "weight": 0.2
+    },
+    "C9": {
+      "class": "conflicted",
+      "name": "Incentivized or vendor-invited reviews",
+      "action": "discounted",
+      "treatment": "Platform score down-weighted by the share of reviews the vendor solicited or paid for",
+      "weight": 0.5
+    },
+    "Q1": {
+      "class": "low_signal",
+      "name": "Stale or freshness-washed",
+      "action": "down-weighted",
+      "treatment": "Down-weighted; title year newer than any page date suggests a year bump without new testing",
+      "weight": 0.5
+    },
+    "Q2": {
+      "class": "low_signal",
+      "name": "Templated or programmatic page",
+      "action": "down-weighted",
+      "treatment": "Down-weighted; near-identical pages generated for many keyword variants",
+      "weight": 0.5
+    },
+    "Q3": {
+      "class": "low_signal",
+      "name": "Ranking with no stated method",
+      "action": "down-weighted",
+      "treatment": "Down-weighted; no evidence of hands-on testing or criteria",
+      "weight": 0.7
+    },
+    "Q4": {
+      "class": "low_signal",
+      "name": "Undated ranking or review",
+      "action": "down-weighted",
+      "treatment": "Down-weighted; cannot tell whether it describes the current product",
+      "weight": 0.8
+    },
+    "Q5": {
+      "class": "low_signal",
+      "name": "Duplicate or syndicated copy",
+      "action": "collapsed",
+      "treatment": "Counted once with its original",
+      "weight": 0.0
+    },
+    "Q6": {
+      "class": "low_signal",
+      "name": "Unexplained ranking order",
+      "action": "down-weighted",
+      "treatment": "Order disregarded; ranked #1 despite weaker ratings than entries below it",
+      "weight": 0.5
+    },
+    "Q7": {
+      "class": "low_signal",
+      "name": "AI-generated or prompt-shaped page",
+      "action": "down-weighted",
+      "treatment": "Down-weighted; machine-written pages built to match AI prompts, or AI answers republished as pages (AI citing AI)",
+      "weight": 0.3
+    },
+    "V6": {
+      "class": "manipulation",
+      "name": "Interested content posing as independent",
+      "action": "removed",
+      "treatment": "Removed from evidence and reported",
+      "weight": 0.0
+    }
+  },
+  "affiliate_domains": [
+    "sjv.io",
+    "pxf.io",
+    "7eer.net",
+    "awin1.com",
+    "shareasale.com",
+    "anrdoezrs.net",
+    "jdoqocy.com",
+    "tkqlhce.com",
+    "dpbolvw.net",
+    "kqzyfj.com",
+    "linksynergy.com",
+    "prf.hn",
+    "partnerstack.com",
+    "impact.com",
+    "skimresources.com",
+    "viglink.com",
+    "amzn.to",
+    "avantlink.com",
+    "pntra.com",
+    "refersion.com",
+    "tapfiliate.com",
+    "getrewardful.com",
+    "firstpromoter.com",
+    "partnerlinks.io",
+    "go2cloud.org"
+  ],
+  "affiliate_query_keys": [
+    "aff",
+    "affid",
+    "aff_id",
+    "affiliate",
+    "affiliate_id",
+    "via",
+    "fpr",
+    "irclickid",
+    "a_aid",
+    "partner_id",
+    "ref_id",
+    "ref",
+    "referral",
+    "refcode"
+  ],
+  "affiliate_redirect_paths": [
+    "/go/",
+    "/out/",
+    "/recommends/",
+    "/visit/",
+    "/refer/",
+    "/goto/",
+    "/link/",
+    "/aff/"
+  ],
+  "disclosure_phrases": [
+    "may earn a commission",
+    "we earn a commission",
+    "earn a commission",
+    "earn commissions",
+    "affiliate link",
+    "affiliate commission",
+    "commission if you",
+    "paid partnership",
+    "may receive compensation",
+    "receive compensation from",
+    "we are compensated",
+    "advertiser disclosure",
+    "contains affiliate",
+    "affiliate partners"
+  ],
+  "sponsored_labels": [
+    "sponsored",
+    "sponsored post",
+    "sponsored content",
+    "paid placement",
+    "partner content",
+    "advertorial",
+    "paid post",
+    "branded content",
+    "featured partner",
+    "promoted",
+    "paid partnership"
+  ],
+  "sponsored_phrases": [
+    "brought to you by",
+    "in partnership with",
+    "this is a sponsored",
+    "paid placement",
+    "paid partnership",
+    "sponsored by"
+  ],
+  "commissioned_phrases": [
+    "commissioned by",
+    "commissioned study",
+    "conducted on behalf of",
+    "total economic impact",
+    "funded by",
+    "underwritten by",
+    "this report was sponsored",
+    "this study was sponsored",
+    "sponsored by"
+  ],
+  "award_phrases": [
+    "license the badge",
+    "badge license",
+    "badge licensing",
+    "licensing fee",
+    "entry fee",
+    "nomination fee",
+    "submission fee",
+    "purchase the badge",
+    "award package",
+    "winner's package",
+    "marketing kit"
+  ],
+  "review_platform_domains": [
+    "g2.com",
+    "capterra.com",
+    "getapp.com",
+    "softwareadvice.com",
+    "trustradius.com",
+    "trustpilot.com"
+  ],
+  "press_wire_domains": [
+    "prnewswire.com",
+    "businesswire.com",
+    "globenewswire.com",
+    "einpresswire.com",
+    "accesswire.com",
+    "newswire.com",
+    "prweb.com",
+    "prlog.org",
+    "openpr.com",
+    "issuewire.com",
+    "send2press.com"
+  ],
+  "press_phrases": [
+    "/prnewswire/",
+    "prnewswire",
+    "business wire",
+    "globe newswire",
+    "media contact",
+    "press contact",
+    "for immediate release",
+    "(nasdaq:",
+    "(nyse:"
+  ],
+  "vendor_cta_phrases": [
+    "book a demo",
+    "request a demo",
+    "get a demo",
+    "schedule a demo",
+    "start free trial",
+    "start your free trial",
+    "free trial",
+    "try for free",
+    "try it free",
+    "sign up free",
+    "get started free",
+    "talk to sales",
+    "contact sales",
+    "see pricing"
+  ],
+  "methodology_phrases": [
+    "how we tested",
+    "how we test",
+    "our methodology",
+    "methodology",
+    "how we chose",
+    "how we picked",
+    "how we evaluated",
+    "testing process",
+    "we tested",
+    "hands-on",
+    "evaluation criteria",
+    "scoring criteria",
+    "how we rank",
+    "how we rated",
+    "how we review",
+    "our criteria",
+    "how we rate",
+    "how we compared",
+    "how we compare",
+    "how we score",
+    "our scoring"
+  ],
+  "list_title_regex": "\\b(?:best|top\\s*\\d+|\\d+\\s+(?:best|top)|alternatives?|vs\\.?|versus|compar(?:e|ed|ison)|reviews?|leading|ranked|ranking)\\b",
+  "comparison_regex": "\\b(?:vs\\.?|versus|alternatives?|compar(?:e|ed|ison))\\b",
+  "generic_headings": [
+    "conclusion",
+    "faq",
+    "faqs",
+    "frequently asked questions",
+    "how we tested",
+    "methodology",
+    "pricing",
+    "final thoughts",
+    "table of contents",
+    "summary",
+    "verdict",
+    "related",
+    "related posts",
+    "introduction",
+    "overview",
+    "about the author",
+    "key takeaways",
+    "the bottom line",
+    "bottom line",
+    "comments",
+    "share",
+    "subscribe",
+    "newsletter",
+    "resources",
+    "what to look for",
+    "our picks",
+    "why trust us"
+  ],
+  "review_incentive_phrases": [
+    "incentivized review",
+    "review source: seller invite",
+    "review source: vendor invite",
+    "seller invite",
+    "vendor invite",
+    "invited by the vendor",
+    "received a gift card",
+    "was offered an incentive",
+    "received an incentive",
+    "incentive for this review",
+    "source: vendor"
+  ],
+  "review_marker_phrases": [
+    "review collected by and hosted on g2",
+    "what do you like best",
+    "unprompted review",
+    "invited review",
+    "verified reviewer",
+    "validated reviewer",
+    "review source:"
+  ],
+  "ai_generated_phrases": [
+    "this answer was generated",
+    "ai-generated answer",
+    "generated by ai",
+    "generated with ai",
+    "written with the help of ai",
+    "ai answer",
+    "answers from chatgpt",
+    "according to chatgpt",
+    "llm response"
+  ],
+  "prompt_url_markers": [
+    "/prompts/",
+    "/prompt/",
+    "/listicle/",
+    "/ai-answers/",
+    "/answers/ai"
+  ]
+}

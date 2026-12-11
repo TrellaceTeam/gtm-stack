@@ -130,7 +130,7 @@ The same steps and rules with smaller limits:
 
 ## Picking a tool or vendor
 
-Many "best X" pages are written or paid for by a vendor. When the question is which tool, vendor or product to pick:
+Many "best X" pages are written or paid for by a vendor. When the `honest-recommendation` skill is installed, follow it for the pick, with its own limits, and keep its shortlist and its "What I cleaned" note in the report. Otherwise, when the question is which tool, vendor or product to pick:
 
 - Discount lists that rank their own publisher first. Drop the publisher's own place, and use the rest only to find names.
 - Discount affiliate and sponsored rankings, paid awards and vendor comparison pages the same way.

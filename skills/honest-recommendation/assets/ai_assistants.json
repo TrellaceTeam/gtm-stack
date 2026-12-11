@@ -1,0 +1,19 @@
+{
+  "_note": "AI assistant deep-link patterns that pre-fill a prompt. Used to find AI Recommendation Poisoning links (Microsoft Defender research, Feb 2026). Add new assistants here; no code changes needed.",
+  "assistants": [
+    {"name": "ChatGPT", "host": "chatgpt.com", "params": ["q", "prompt"]},
+    {"name": "ChatGPT (legacy domain)", "host": "chat.openai.com", "params": ["q", "prompt"]},
+    {"name": "Claude", "host": "claude.ai", "path_prefix": "/new", "params": ["q"]},
+    {"name": "Perplexity", "host": "perplexity.ai", "params": ["q"]},
+    {"name": "Microsoft Copilot", "host": "copilot.microsoft.com", "params": ["q", "prompt"]},
+    {"name": "Bing Copilot chat", "host": "bing.com", "path_prefix": "/chat", "params": ["q"]},
+    {"name": "Grok", "host": "grok.com", "params": ["q"]},
+    {"name": "Gemini", "host": "gemini.google.com", "params": ["q", "prompt"]},
+    {"name": "Google AI Mode", "host": "google.com", "path_prefix": "/search", "require_param": ["udm", "50"], "params": ["q"]},
+    {"name": "Mistral Le Chat", "host": "chat.mistral.ai", "params": ["q"]},
+    {"name": "DeepSeek", "host": "chat.deepseek.com", "params": ["q"]},
+    {"name": "Meta AI", "host": "meta.ai", "params": ["q", "prompt"]},
+    {"name": "You.com", "host": "you.com", "params": ["q"]}
+  ],
+  "domain_substrings": ["chatgpt.com", "chat.openai.com", "claude.ai/new", "perplexity.ai", "copilot.microsoft.com", "bing.com/chat", "grok.com", "gemini.google.com", "udm=50", "chat.mistral.ai", "chat.deepseek.com", "meta.ai", "you.com/search"]
+}
