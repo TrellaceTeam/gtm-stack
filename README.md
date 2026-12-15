@@ -1,6 +1,6 @@
 # GTM Stack
 
-Go-to-market skills for founders who still run sales, in Claude, ChatGPT and coding agents.
+Go-to-market skills for founders and CROs who run sales using Claude, ChatGPT, or other coding agents.
 
 A skill is a set of written instructions your AI assistant follows. Each one here comes from a skill we use in our own work. They're plain text, so read them, change them and make them yours.
 
