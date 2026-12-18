@@ -197,7 +197,7 @@ class RedditSource:
     def get(self, key: str, path: str):
         """path is relative, e.g. '/comments/abc.json?limit=500'."""
         if self.cache_dir and os.path.exists(self._cache_path(key)):
-            with open(self._cache_path(key), "r", encoding="utf-8") as fh:
+            with open(self._cache_path(key), "r", encoding="utf-8-sig") as fh:
                 return json.load(fh)
         if self.offline or self.out_of_time(key):
             return None
